@@ -2,5 +2,5 @@
 # repository (Dockerfile + .github/workflows/docker-image.yml). Keep the tag equal to
 # config.yaml's version.
 build_from:
-  aarch64: ghcr.io/davidduckwitz/ducki-agent:1.0.36
-  amd64: ghcr.io/davidduckwitz/ducki-agent:1.0.36
+  aarch64: ghcr.io/davidduckwitz/ducki-agent:1.0.37
+  amd64: ghcr.io/davidduckwitz/ducki-agent:1.0.37

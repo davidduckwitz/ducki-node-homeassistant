@@ -1,5 +1,5 @@
 name: DucKI Agent
-version: "1.0.36"
+version: "1.0.37"
 slug: ducki
 description: KI-Agent mit Chat, Sprachsteuerung, Plugins und Home-Assistant-Steuerung - direkt in der Seitenleiste.
 url: https://github.com/davidduckwitz/ducki-node-homeassistant
