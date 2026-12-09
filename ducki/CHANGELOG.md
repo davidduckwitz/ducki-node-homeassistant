@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.37-2
+
+- Bau-Fix: festes Debian-Basis-Image (Home Assistant ignoriert build.yaml).
+
 ## 1.0.37
 
 - Home Assistant baut das Add-on jetzt selbst aus dem Quellcode (kein vorgebautes Image nötig).
