@@ -3,6 +3,13 @@
 Der DucKI-Agent als Home-Assistant-Add-on: Chat, Sprachmodus, Plugins, Skills und Workflows,
 geöffnet über **DucKI** in der Seitenleiste.
 
+## Installation
+
+Home Assistant baut das Add-on beim Installieren direkt auf dem Gerät aus dem Quellcode.
+Das dauert je nach Hardware **10 bis 40 Minuten** und braucht beim Bauen etwa **3-4 GB RAM**
+(Raspberry Pi 4/5 mit 4 GB oder mehr, N100, x86). Währenddessen zeigt der Add-on-Store nur
+„Installiere…“ – das ist normal. Updates werden genauso neu gebaut.
+
 ## Einrichtung
 
 1. Add-on starten und **DucKI** in der Seitenleiste öffnen.

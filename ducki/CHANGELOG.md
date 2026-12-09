@@ -2,7 +2,8 @@
 
 ## 1.0.37
 
-- Image-Build startet jetzt auch beim Veröffentlichen eines Releases.
+- Home Assistant baut das Add-on jetzt selbst aus dem Quellcode (kein vorgebautes Image nötig).
+  Die erste Installation dauert dadurch 10-40 Minuten.
 
 ## 1.0.36
 

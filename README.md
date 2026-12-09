@@ -14,12 +14,13 @@ Oder manuell: **Einstellungen → Add-ons → Add-on Store → ⋮ → Repositor
 
 ## Wie das gebaut wird
 
-Das Add-on ist eine dünne Schicht über dem Docker-Image `ghcr.io/davidduckwitz/ducki-agent`,
-das im Hauptrepository (`Dockerfile`, Workflow `docker-image.yml`) für amd64 und aarch64 gebaut
-wird. Für eine neue Version:
+Home Assistant baut das Add-on beim Installieren selbst: Der Quellcode wird aus
+[ducKI-Agent](https://github.com/davidduckwitz/ducKI-Agent) (Tag aus `ducki/build.yaml`)
+geladen und auf dem Gerät gebaut. Es gibt kein vorgebautes Image, keine Registry und keine
+GitHub Actions.
 
-1. Im Hauptrepository den Tag `v<version>` pushen (baut und veröffentlicht das Image).
-2. Hier `version` in `ducki/config.yaml` und die Tags in `ducki/build.yaml` anheben,
+Für eine neue Version:
+
+1. Im Hauptrepository einen Tag `v<version>` anlegen (z. B. über ein Release).
+2. Hier `version` in `ducki/config.yaml` und `DUCKI_REF` in `ducki/build.yaml` anheben,
    `CHANGELOG.md` ergänzen, committen und pushen.
-
-Das Image muss auf ghcr.io **öffentlich** sein, sonst kann Home Assistant es nicht laden.

@@ -1,6 +1,8 @@
-# The add-on is a thin layer over the generic DucKI image, built and published from the main
-# repository (Dockerfile + .github/workflows/docker-image.yml). Keep the tag equal to
+# Home Assistant builds the add-on on the device from the DucKI source (see Dockerfile).
+# DUCKI_REF is the tag of github.com/davidduckwitz/ducKI-Agent to build - keep it in step with
 # config.yaml's version.
 build_from:
-  aarch64: ghcr.io/davidduckwitz/ducki-agent:1.0.37
-  amd64: ghcr.io/davidduckwitz/ducki-agent:1.0.37
+  aarch64: node:22-bookworm-slim
+  amd64: node:22-bookworm-slim
+args:
+  DUCKI_REF: v1.0.37
