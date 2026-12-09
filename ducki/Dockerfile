@@ -1,13 +1,18 @@
 # Home Assistant builds this add-on on the device itself: the DucKI source is cloned from the
-# public repository at DUCKI_REF (see build.yaml) and built here - no prebuilt image, no registry,
+# public repository at DUCKI_REF (set below) and built here - no prebuilt image, no registry,
 # no CI. The steps mirror the main repository's Dockerfile; keep both in step.
 #
 # Building needs roughly 3-4 GB of RAM and takes 10-40 minutes depending on the device.
-
-ARG BUILD_FROM=node:22-bookworm-slim
+#
+# The base image is fixed here on purpose: current Supervisor versions ignore build.yaml and pass
+# BUILD_FROM=ghcr.io/home-assistant/base (Alpine, no apt-get). node:22-bookworm-slim is
+# multi-arch, so Docker picks the right one for amd64/aarch64 by itself.
+#
+# DUCKI_REF: the tag of github.com/davidduckwitz/ducKI-Agent to build - keep it equal to
+# config.yaml's version.
 
 # ---------------------------------------------------------------------------------------------
-FROM ${BUILD_FROM} AS build
+FROM node:22-bookworm-slim AS build
 ARG DUCKI_REPO=https://github.com/davidduckwitz/ducKI-Agent.git
 ARG DUCKI_REF=v1.0.37
 ENV CI=true COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
@@ -40,7 +45,7 @@ RUN set -e; mkdir -p /out/apps/web /out/apps/server /out/docker; \
     echo "${DUCKI_REF#v}" > /out/BUILD_ID
 
 # ---------------------------------------------------------------------------------------------
-FROM ${BUILD_FROM}
+FROM node:22-bookworm-slim
 ARG WITH_CHROMIUM=true
 # ffmpeg: video/audio tools. git/python3/curl: what the agent's shell and coding tools expect.
 # chromium: the `browser` tool.

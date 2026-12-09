@@ -15,12 +15,12 @@ Oder manuell: **Einstellungen → Add-ons → Add-on Store → ⋮ → Repositor
 ## Wie das gebaut wird
 
 Home Assistant baut das Add-on beim Installieren selbst: Der Quellcode wird aus
-[ducKI-Agent](https://github.com/davidduckwitz/ducKI-Agent) (Tag aus `ducki/build.yaml`)
+[ducKI-Agent](https://github.com/davidduckwitz/ducKI-Agent) (Tag aus `DUCKI_REF` in `ducki/Dockerfile`)
 geladen und auf dem Gerät gebaut. Es gibt kein vorgebautes Image, keine Registry und keine
 GitHub Actions.
 
 Für eine neue Version:
 
 1. Im Hauptrepository einen Tag `v<version>` anlegen (z. B. über ein Release).
-2. Hier `version` in `ducki/config.yaml` und `DUCKI_REF` in `ducki/build.yaml` anheben,
+2. Hier `version` in `ducki/config.yaml` und `DUCKI_REF` in `ducki/Dockerfile` anheben,
    `CHANGELOG.md` ergänzen, committen und pushen.

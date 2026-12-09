@@ -1,8 +1,0 @@
-# Home Assistant builds the add-on on the device from the DucKI source (see Dockerfile).
-# DUCKI_REF is the tag of github.com/davidduckwitz/ducKI-Agent to build - keep it in step with
-# config.yaml's version.
-build_from:
-  aarch64: node:22-bookworm-slim
-  amd64: node:22-bookworm-slim
-args:
-  DUCKI_REF: v1.0.37
