@@ -1,0 +1,12 @@
+configuration:
+  shared_workspace:
+    name: Workspace folder
+    description: Folder for files the agent reads and writes. Below /share it is also visible via Samba.
+  log_level:
+    name: Log level
+    description: How verbose the add-on log is.
+  env_vars:
+    name: Environment variables
+    description: Extra variables for the agent, e.g. API keys or DUCKI_EXPLORE_MODEL.
+network:
+  3001/tcp: Direct access without login - only enable on a trusted network

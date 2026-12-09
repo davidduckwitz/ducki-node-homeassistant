@@ -1,0 +1,12 @@
+configuration:
+  shared_workspace:
+    name: Arbeitsordner
+    description: Ordner fuer Dateien, die der Agent schreibt und liest. Unter /share auch per Samba sichtbar.
+  log_level:
+    name: Log-Level
+    description: Ausfuehrlichkeit der Add-on-Logs.
+  env_vars:
+    name: Umgebungsvariablen
+    description: Zusaetzliche Variablen fuer den Agent, z. B. API-Schluessel oder DUCKI_EXPLORE_MODEL.
+network:
+  3001/tcp: Direkter Zugriff ohne Login - nur in einem vertrauenswuerdigen Netz aktivieren

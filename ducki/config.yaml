@@ -1,0 +1,52 @@
+name: DucKI Agent
+version: "1.0.36"
+slug: ducki
+description: KI-Agent mit Chat, Sprachsteuerung, Plugins und Home-Assistant-Steuerung - direkt in der Seitenleiste.
+url: https://github.com/davidduckwitz/ducki-node-homeassistant
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+# The image brings tini as PID 1 (see the DucKI Dockerfile).
+init: false
+
+# Web UI in the sidebar, behind the Home Assistant login. The agent has no login of its own.
+ingress: true
+ingress_port: 3001
+ingress_stream: true
+panel_icon: mdi:duck
+panel_title: DucKI
+
+# REST/WebSocket API of Home Assistant via http://supervisor/core - the homeassistant plugin
+# uses it automatically (no long-lived token needed).
+homeassistant_api: true
+
+map:
+  - type: share
+    read_only: false
+  - type: media
+    read_only: false
+  - type: homeassistant_config
+    read_only: true
+
+# Off by default: a published port bypasses the Home Assistant login.
+ports:
+  3001/tcp: null
+ports_description:
+  3001/tcp: Direkter Zugriff ohne Login - nur in einem vertrauenswuerdigen Netz aktivieren
+
+options:
+  shared_workspace: /share/ducki
+  log_level: info
+  env_vars: []
+schema:
+  shared_workspace: str
+  log_level: list(debug|info|warn|error)
+  env_vars:
+    - name: match(^[A-Za-z_][A-Za-z0-9_]*$)
+      value: password
+
+backup_exclude:
+  - "*/node_modules"
+  - "backups"
